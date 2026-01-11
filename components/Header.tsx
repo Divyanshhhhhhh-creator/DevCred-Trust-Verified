@@ -63,6 +63,17 @@ export function Header({ onLoginClick }: HeaderProps) {
                 >
                   Ecosystems
                 </Link>
+                <Link
+                  href="/verifier"
+                  className={cn(
+                    "text-sm font-medium transition-colors hover:text-primary",
+                    pathname === "/verifier"
+                      ? "text-primary"
+                      : "text-text-secondary dark:text-text-dark-secondary"
+                  )}
+                >
+                  Verify Job Offer
+                </Link>
               </nav>
             )}
           </div>

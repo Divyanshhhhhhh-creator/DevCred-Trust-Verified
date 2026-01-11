@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "public": "app",
+    "rewrites": [
+      { "source": "/verifier/**", "destination": "/app/verifier/index.html" },
+      { "source": "/dashboard/**", "destination": "/app/dashboard/index.html" },
+      { "source": "**", "destination": "/app/index.html" }
+    ]
+  },
+  "functions": {
+    "source": "functions"
+  }
+}

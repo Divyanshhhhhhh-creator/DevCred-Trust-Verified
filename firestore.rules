@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Existing rules ...
+
+    // Job Verifier: Only allow users to read/write their own jobVerifications
+    match /users/{userId}/jobVerifications/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Job Verifier usage metrics in reputation
+    match /users/{userId}/reputation/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

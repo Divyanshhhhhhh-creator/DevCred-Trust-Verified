@@ -30,6 +30,9 @@ import { StakedIssueCard } from "@/components/StakedIssueCard";
 import { WorkSubmissionModal } from "@/components/WorkSubmissionModal";
 import { TLSNotaryVerificationModal } from "@/components/TLSNotaryVerificationModal";
 import { IssueStatus } from "@/lib/contracts/config";
+import JobVerifierHistoryCard from '@/components/JobVerifierHistoryCard';
+import { getFirestore, collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
+import { useEffect, useState } from 'react';
 
 interface StakedIssue {
   id: string;
@@ -57,6 +60,7 @@ export default function DeveloperDashboard() {
   );
   const [showWorkModal, setShowWorkModal] = React.useState(false);
   const [showVerifyModal, setShowVerifyModal] = React.useState(false);
+  const [jobHistory, setJobHistory] = useState<any[]>([]);
 
   // Load staked issues from localStorage
   React.useEffect(() => {
@@ -108,6 +112,25 @@ export default function DeveloperDashboard() {
       router.push("/");
     }
   }, [loading, isAuthenticated, router]);
+
+  useEffect(() => {
+    async function fetchJobHistory() {
+      if (!user?.user?.uid) return;
+      try {
+        const db = getFirestore();
+        const q = query(
+          collection(db, 'users', user.user.uid, 'jobVerifications'),
+          orderBy('createdAt', 'desc'),
+          limit(5)
+        );
+        const snap = await getDocs(q);
+        setJobHistory(snap.docs.map(doc => doc.data()));
+      } catch (e) {
+        setJobHistory([]);
+      }
+    }
+    fetchJobHistory();
+  }, [user?.user?.uid]);
 
   if (loading) {
     return (
@@ -173,7 +196,6 @@ export default function DeveloperDashboard() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header onLoginClick={() => {}} />
-
       <main className="flex-1 container mx-auto px-4 py-8">
         {/* Profile Header */}
         <div className="mb-8">
@@ -241,6 +263,9 @@ export default function DeveloperDashboard() {
             </div>
           </Card>
         </div>
+
+        {/* Job Offer Safety History */}
+        <JobVerifierHistoryCard history={jobHistory} />
 
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -721,7 +746,6 @@ export default function DeveloperDashboard() {
           </TabsContent>
         </Tabs>
       </main>
-
       <Footer />
 
       {/* Work Submission Modal */}
