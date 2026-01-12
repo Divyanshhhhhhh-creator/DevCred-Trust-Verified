@@ -3,7 +3,7 @@
   <!-- Add your logo to assets/logo.png -->
   <img src="./assets/image.png" alt="TrustMyGit Logo" width="180" />
   
-  # TrustMyGit
+  # DevCred
   
   ### *Decentralized Developer Reputation & Staking Protocol*
 
@@ -41,7 +41,7 @@
 
 ## Overview
 
-**TrustMyGit** is a decentralized protocol that bridges the gap between GitHub contributions and blockchain-based reputation systems. It enables developers to:
+**DevCred** is a decentralized protocol that bridges the gap between GitHub contributions and blockchain-based reputation systems. It enables developers to:
 
 - Build **verifiable, on-chain reputation** from real GitHub activity
 - **Stake reputation** on issues and earn rewards for completed work
@@ -449,8 +449,8 @@ flowchart LR
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Rishikpulhani/TrustMyGit.git
-cd TrustMyGit
+git clone https://github.com/Divyanshhhhhhh-creator/DevCred.git
+cd DevCred
 
 # 2. Install dependencies
 npm install
@@ -511,7 +511,7 @@ forge script script/Deploy.s.sol --rpc-url base-sepolia --broadcast
 ## Project Structure
 
 ```
-TrustMyGit/
+DevCred/
 ├── app/                             # Next.js App Router
 │   ├── api/                         # API Routes
 │   │   ├── auth/github/             # GitHub OAuth endpoints
@@ -671,6 +671,63 @@ cd contracts && forge test -vvv
 - [ ] Multi-chain Deployment
 - [ ] DAO Governance for Disputes
 - [ ] Mobile App
+
+---
+
+## 👥 Contributors
+
+### **Arjun Madhav**
+**1️⃣ System Design & Architecture**
+* Define problem statement & scope
+* Design overall system architecture
+* Decide reputation metrics & weights
+* Choose blockchain + wallet stack
+* Design GitHub → on-chain data flow
+* Security & trust assumptions
+* Documentation of architecture
+
+### **Ishan Aditya**
+**2️⃣ Frontend (Next.js / React)**
+* Project setup (Next.js, Tailwind, UI lib)
+* GitHub OAuth integration
+* Wallet connection (MetaMask / Wagmi)
+* User profile page
+* Reputation visualization UI
+* Issue staking UI
+* Token balance display
+* Transaction status handling
+* Error & loading states
+* Responsive layout
+* UI polish & UX improvements
+* Frontend env & config handling
+
+### **Divyansh Shukla**
+**3️⃣ Smart Contracts**
+* Contract architecture design
+* Developer token contract
+* Token factory contract
+* Issue staking contract
+* Bonding curve logic
+* Reward distribution logic
+* Access control & modifiers
+* Contract testing
+* Gas optimization
+* Deployment scripts
+* Contract documentation
+
+### **Tarun Kumar**
+**4️⃣ Backend & Reputation Engine**
+* GitHub API integration
+* Fetch PRs, commits, issues
+* Reputation scoring algorithm
+* Data normalization & weighting
+* TLSNotary / verification logic
+* Backend API routes
+* Blockchain interaction layer
+* Attestation generation
+* Error handling & retries
+* Backend configuration
+* Backend documentation
 
 ---
 
